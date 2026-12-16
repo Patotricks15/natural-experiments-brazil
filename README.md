@@ -29,8 +29,9 @@ Repositório de projetos empíricos sobre políticas públicas e eventos no Bras
 
 - **Objetivo:** examinar se empresas com nomes religiosos apresentam maior sobrevivência, sobretudo em setores em que confiança e reputação são importantes.
 - **Metodologia:** estudo observacional com classificação lexical auditada manualmente e análise de sobrevivência, controlando por setor, município e coorte de abertura.
-- **Resultado:** a auditoria manual classificou 142 de 450 nomes como referências religiosas explícitas e 89 como nomes de santos; o efeito sobre sobrevivência ainda não foi estimado.
-- **Material:** scripts de [extração](04_nomes_religiosos_empresas/extracao.py) e [classificação lexical](04_nomes_religiosos_empresas/lexico.py), além de dados na pasta do projeto.
+- **Resultado:** na amostra exploratória de 1%, o Cox estratificado por município, CNAE-4 e ano de abertura estima HR `0,86` para o léxico religioso estrito (IC 95% `0,58–1,27`; `p=0,446`; 125 empresas expostas em estratos comparáveis). A definição ampla estima HR `1,09` (IC 95% `0,86–1,38`; `p=0,484`). Nenhuma estimativa é estatisticamente significativa; os dados não mostram associação detectável com baixa empresarial.
+- **Material:** scripts de [extração](04_nomes_religiosos_empresas/extracao.py), [classificação lexical](04_nomes_religiosos_empresas/lexico.py) e [estimação de sobrevivência](04_nomes_religiosos_empresas/estimate_survival.py), além de dados na pasta do projeto.
+- **Limitação:** resultado exploratório na amostra local de 1%, não na coorte completa planejada. O modelo acompanha empresas ativas em novembro de 2021 até janeiro de 2026; exclui 982 registros de baixa com data anterior ao início do acompanhamento.
 
 ### 05. Chuva, calor e desempenho no ENEM
 
