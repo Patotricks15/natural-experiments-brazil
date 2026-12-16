@@ -1,0 +1,19 @@
+SELECT ano, id_municipio_prova AS mun, CASE WHEN dependencia_administrativa_escola IN ('1','2','3') THEN 'publica'
+          WHEN dependencia_administrativa_escola = '4' THEN 'privada'
+          WHEN tipo_escola = '2' THEN 'publica' WHEN tipo_escola = '3' THEN 'privada' ELSE 'nd' END AS grupo,
+  COUNT(*) AS n_insc,
+  COUNTIF(presenca_ciencias_humanas = '1') AS p1,
+  COUNTIF(presenca_matematica = '1') AS p2,
+  COUNTIF(presenca_ciencias_humanas = '1' AND presenca_matematica = '1') AS pb,
+  COUNTIF(sexo = 'F') AS n_fem,
+  COUNTIF(faixa_etaria IN ('1','2','3')) AS n_ate18,
+  COUNTIF(presenca_ciencias_humanas = '1' AND presenca_matematica = '1' AND nota_ciencias_natureza IS NOT NULL AND nota_ciencias_humanas IS NOT NULL AND nota_linguagens_codigos IS NOT NULL AND nota_matematica IS NOT NULL) AS n_nota,
+  SUM(IF(presenca_ciencias_humanas = '1' AND presenca_matematica = '1' AND nota_ciencias_natureza IS NOT NULL AND nota_ciencias_humanas IS NOT NULL AND nota_linguagens_codigos IS NOT NULL AND nota_matematica IS NOT NULL, (nota_ciencias_natureza + nota_ciencias_humanas + nota_linguagens_codigos + nota_matematica) / 4, NULL)) AS s_nota,
+  SUM(IF(presenca_ciencias_humanas = '1' AND presenca_matematica = '1' AND nota_ciencias_natureza IS NOT NULL AND nota_ciencias_humanas IS NOT NULL AND nota_linguagens_codigos IS NOT NULL AND nota_matematica IS NOT NULL, POW((nota_ciencias_natureza + nota_ciencias_humanas + nota_linguagens_codigos + nota_matematica) / 4, 2), NULL)) AS ss_nota,
+  COUNTIF(presenca_ciencias_humanas = '1' AND presenca_matematica = '1' AND nota_redacao IS NOT NULL) AS n_red,
+  SUM(IF(presenca_ciencias_humanas = '1' AND presenca_matematica = '1', nota_redacao, NULL)) AS s_red
+FROM `basedosdados.br_inep_enem.microdados`
+WHERE ano BETWEEN 2009 AND 2023 AND ano NOT IN (2020, 2021)
+  AND presenca_ciencias_humanas IN ('0','1') AND presenca_matematica IN ('0','1') AND id_municipio_prova IS NOT NULL
+  AND NOT (indicador_treineiro IS TRUE OR (indicador_treineiro IS NULL AND situacao_conclusao = '3'))
+GROUP BY ano, mun, grupo

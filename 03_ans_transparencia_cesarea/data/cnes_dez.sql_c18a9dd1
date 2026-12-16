@@ -1,0 +1,6 @@
+
+SELECT ano, id_estabelecimento_cnes AS cnes, indicador_vinculo_sus AS sus, id_natureza_juridica AS nj,
+  tipo_unidade, indicador_atendimento_internacao_plano_saude_privado AS int_priv
+FROM `basedosdados.br_ms_cnes.estabelecimento`
+WHERE ano BETWEEN 2010 AND 2019 AND mes = 12
+  AND id_estabelecimento_cnes IN (SELECT DISTINCT codigo_estabelecimento FROM `basedosdados.br_ms_sinasc.microdados` WHERE ano BETWEEN 2010 AND 2019)

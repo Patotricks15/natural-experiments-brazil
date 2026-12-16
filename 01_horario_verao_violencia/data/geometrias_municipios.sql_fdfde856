@@ -1,0 +1,3 @@
+
+SELECT id_municipio, ST_ASTEXT(ST_SIMPLIFY(geometria, 300)) AS wkt
+FROM `basedosdados.br_geobr_mapas.municipio`

@@ -227,3 +227,8 @@ __marimo__/
 data/raw/
 *.parquet.tmp
 .ipynb_checkpoints/
+**/scratch/
+**/_scratch/
+**/_build/
+**/_pylib/
+**/_lib/

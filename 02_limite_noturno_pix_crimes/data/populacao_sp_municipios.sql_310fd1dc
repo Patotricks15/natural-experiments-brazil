@@ -1,0 +1,1 @@
+SELECT ano, id_municipio, populacao FROM `basedosdados.br_ibge_populacao.municipio` WHERE ano IN (2021,2022) AND SUBSTR(id_municipio,1,2)='35'

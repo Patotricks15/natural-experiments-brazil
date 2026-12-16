@@ -1,0 +1,11 @@
+
+select ano, id_municipio,
+  sum(if(conta like 'Transferências de Recursos de Complementação da União ao Fundo de Manutenção%', valor, 0)) as fundeb_complementacao,
+  sum(if(conta like 'Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica%', valor, 0)) as fundeb_transferencias,
+  sum(if(conta = 'TOTAL DAS RECEITAS (III) = (I + II)', valor, 0)) as receita_total
+from `basedosdados.br_me_siconfi.municipio_receitas_orcamentarias`
+where ano between 2018 and 2024 and estagio = 'Receitas Brutas Realizadas'
+  and (conta like 'Transferências de Recursos de Complementação da União ao Fundo de Manutenção%'
+       or conta like 'Transferências de Recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica%'
+       or conta = 'TOTAL DAS RECEITAS (III) = (I + II)')
+group by ano, id_municipio

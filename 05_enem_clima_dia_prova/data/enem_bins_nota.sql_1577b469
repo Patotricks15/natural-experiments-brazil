@@ -1,0 +1,9 @@
+SELECT ano, id_municipio_prova AS mun, CASE WHEN dependencia_administrativa_escola IN ('1','2','3') THEN 'publica'
+          WHEN dependencia_administrativa_escola = '4' THEN 'privada'
+          WHEN tipo_escola = '2' THEN 'publica' WHEN tipo_escola = '3' THEN 'privada' ELSE 'nd' END AS grupo, CAST(FLOOR(((nota_ciencias_natureza + nota_ciencias_humanas + nota_linguagens_codigos + nota_matematica) / 4) / 50) AS INT64) AS bin50, COUNT(*) AS n
+FROM `basedosdados.br_inep_enem.microdados`
+WHERE ano BETWEEN 2009 AND 2023 AND ano NOT IN (2020, 2021)
+  AND presenca_ciencias_humanas IN ('0','1') AND presenca_matematica IN ('0','1') AND id_municipio_prova IS NOT NULL
+  AND NOT (indicador_treineiro IS TRUE OR (indicador_treineiro IS NULL AND situacao_conclusao = '3'))
+  AND presenca_ciencias_humanas = '1' AND presenca_matematica = '1' AND nota_ciencias_natureza IS NOT NULL AND nota_ciencias_humanas IS NOT NULL AND nota_linguagens_codigos IS NOT NULL AND nota_matematica IS NOT NULL
+GROUP BY ano, mun, grupo, bin50

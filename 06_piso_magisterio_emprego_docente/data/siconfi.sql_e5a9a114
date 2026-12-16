@@ -1,0 +1,10 @@
+
+select ano, id_municipio, 'educacao' as item, sum(valor) as valor
+from `basedosdados.br_me_siconfi.municipio_despesas_funcao`
+where ano between 2013 and 2024 and estagio = 'Despesas Liquidadas' and conta = 'Educação' and portaria = '12'
+group by ano, id_municipio
+union all
+select ano, id_municipio, 'pessoal_total' as item, sum(valor) as valor
+from `basedosdados.br_me_siconfi.municipio_despesas_orcamentarias`
+where ano between 2013 and 2024 and estagio = 'Despesas Liquidadas' and conta = 'Pessoal e Encargos Sociais' and portaria in ('3.1.00.00.00', '3.1.00.00.00.00')
+group by ano, id_municipio

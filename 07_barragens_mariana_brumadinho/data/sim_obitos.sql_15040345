@@ -1,0 +1,9 @@
+
+SELECT ano, id_municipio,
+  SUM(numero_obitos) AS obitos_total,
+  SUM(IF(SUBSTR(causa_basica,1,3) BETWEEN 'A00' AND 'A09', numero_obitos, 0)) AS obitos_diarreia,
+  SUM(IF(SUBSTR(causa_basica,1,1) = 'L', numero_obitos, 0)) AS obitos_pele,
+  SUM(IF(SUBSTR(causa_basica,1,1) IN ('V','W','X','Y'), numero_obitos, 0)) AS obitos_externas
+FROM `basedosdados.br_ms_sim.municipio_causa`
+WHERE ano BETWEEN 2008 AND 2022 AND SUBSTR(id_municipio,1,2) IN ('31','32')
+GROUP BY 1,2

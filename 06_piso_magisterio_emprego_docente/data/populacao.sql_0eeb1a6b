@@ -1,0 +1,4 @@
+
+select ano, id_municipio, populacao
+from `basedosdados.br_ibge_populacao.municipio`
+where ano between 2007 and 2025

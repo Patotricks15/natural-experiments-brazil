@@ -1,0 +1,1 @@
+SELECT id_municipio, nome, sigla_uf FROM `basedosdados.br_bd_diretorios_brasil.municipio`

@@ -1,0 +1,6 @@
+
+SELECT ano, id_municipio, SUBSTR(cnae_2,1,2) AS divisao,
+  COUNT(*) AS vinculos, SUM(valor_remuneracao_media) AS massa_remuneracao
+FROM `basedosdados.br_me_rais.microdados_vinculos`
+WHERE ano = 2021 AND sigla_uf IN ('MG','ES') AND vinculo_ativo_3112 = '1'
+GROUP BY 1,2,3

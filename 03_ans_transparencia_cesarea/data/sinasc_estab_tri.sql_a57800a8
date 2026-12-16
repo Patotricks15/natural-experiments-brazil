@@ -1,0 +1,23 @@
+
+SELECT ano, EXTRACT(QUARTER FROM data_nascimento) AS tri, codigo_estabelecimento AS cnes,
+  CASE WHEN escolaridade_mae = '5' THEN 1 WHEN escolaridade_mae IN ('1','2','3','4') THEN 0 END AS esc12,
+  ANY_VALUE(sigla_uf) AS uf, ANY_VALUE(id_municipio_nascimento) AS mun,
+  COUNT(*) AS n, COUNTIF(tipo_parto IN ('1','2')) AS n_tp, COUNTIF(tipo_parto = '2') AS ces,
+  COUNTIF((tipo_gravidez = '1' AND gestacao_agr = '5' AND idade_mae BETWEEN 18 AND 34) AND tipo_parto IN ('1','2')) AS n_lr, COUNTIF((tipo_gravidez = '1' AND gestacao_agr = '5' AND idade_mae BETWEEN 18 AND 34) AND tipo_parto = '2') AS ces_lr,
+  COUNTIF(tipo_robson IN ('01','02','03','04') AND tipo_parto IN ('1','2')) AS n_r14,
+  COUNTIF(tipo_robson IN ('01','02','03','04') AND tipo_parto = '2') AS ces_r14,
+  COUNTIF(gestacao_agr IN ('1','2','3','4','5','6')) AS n_g, COUNTIF(gestacao_agr IN ('1','2','3','4')) AS n_prem,
+  COUNTIF(semana_gestacao BETWEEN 37 AND 41) AS n_t, COUNTIF(semana_gestacao BETWEEN 37 AND 38) AS n_3738,
+  COUNTIF(semana_gestacao BETWEEN 37 AND 41 AND tipo_parto = '2') AS ces_t,
+  COUNTIF(semana_gestacao BETWEEN 37 AND 38 AND tipo_parto = '2') AS ces_3738,
+  COUNTIF(apgar5 IS NOT NULL) AS n_ap, COUNTIF(apgar5 < 7) AS n_ap_baixo,
+  COUNTIF(tipo_parto = '2' AND hora_nascimento IS NOT NULL) AS ces_h,
+  COUNTIF(tipo_parto = '2' AND (EXTRACT(DAYOFWEEK FROM data_nascimento) BETWEEN 2 AND 6 AND EXTRACT(HOUR FROM hora_nascimento) BETWEEN 7 AND 17)) AS ces_biz,
+  COUNTIF(tipo_parto = '2' AND EXTRACT(DAYOFWEEK FROM data_nascimento) BETWEEN 2 AND 6 AND EXTRACT(HOUR FROM hora_nascimento) NOT BETWEEN 7 AND 17) AS ces_wkoff,
+  COUNTIF(tipo_parto = '2' AND EXTRACT(DAYOFWEEK FROM data_nascimento) = 7 AND hora_nascimento IS NOT NULL) AS ces_sat,
+  COUNTIF(tipo_parto = '2' AND EXTRACT(DAYOFWEEK FROM data_nascimento) = 1 AND hora_nascimento IS NOT NULL) AS ces_sun,
+  COUNTIF(tipo_parto = '1' AND hora_nascimento IS NOT NULL) AS vag_h,
+  COUNTIF(tipo_parto = '1' AND (EXTRACT(DAYOFWEEK FROM data_nascimento) BETWEEN 2 AND 6 AND EXTRACT(HOUR FROM hora_nascimento) BETWEEN 7 AND 17)) AS vag_biz
+FROM `basedosdados.br_ms_sinasc.microdados`
+WHERE ano BETWEEN 2010 AND 2019 AND EXTRACT(YEAR FROM data_nascimento) = ano
+GROUP BY ano, tri, cnes, esc12

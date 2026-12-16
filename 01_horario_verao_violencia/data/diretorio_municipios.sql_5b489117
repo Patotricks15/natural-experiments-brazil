@@ -1,0 +1,4 @@
+
+SELECT id_municipio, sigla_uf, nome, id_microrregiao, id_regiao_imediata,
+       ST_Y(centroide) AS lat, ST_X(centroide) AS lon
+FROM `basedosdados.br_bd_diretorios_brasil.municipio`

@@ -1,0 +1,8 @@
+
+WITH c AS (SELECT ano, id_estabelecimento_cnes AS cnes, indicador_vinculo_sus AS sus, SUBSTR(id_natureza_juridica,1,1) AS njc
+           FROM `basedosdados.br_ms_cnes.estabelecimento` WHERE ano BETWEEN 2010 AND 2019 AND mes = 12)
+SELECT s.ano, c.sus, c.njc, EXTRACT(DAYOFWEEK FROM s.data_nascimento) AS dow,
+  EXTRACT(HOUR FROM s.hora_nascimento) AS hora, s.tipo_parto, COUNT(*) AS n
+FROM `basedosdados.br_ms_sinasc.microdados` s LEFT JOIN c ON s.codigo_estabelecimento = c.cnes AND s.ano = c.ano
+WHERE s.ano BETWEEN 2010 AND 2019 AND s.tipo_parto IN ('1','2') AND s.hora_nascimento IS NOT NULL
+GROUP BY 1,2,3,4,5,6

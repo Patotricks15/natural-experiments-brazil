@@ -1,0 +1,10 @@
+
+SELECT id_municipio,
+  SUM(peso_amostral) AS pop,
+  SUM(IF(v6121 BETWEEN 110 AND 199, peso_amostral, 0)) AS catolicos,
+  SUM(IF(v6121 BETWEEN 210 AND 499, peso_amostral, 0)) AS evangelicos,
+  SUM(IF(v6121 BETWEEN 0 AND 2, peso_amostral, 0)) AS sem_religiao,
+  SUM(IF(v6121 IN (310, 311, 312, 319), peso_amostral, 0)) AS assembleia,
+  COUNT(*) AS n_amostra
+FROM `basedosdados.br_ibge_censo_demografico.microdados_pessoa_2010`
+GROUP BY id_municipio

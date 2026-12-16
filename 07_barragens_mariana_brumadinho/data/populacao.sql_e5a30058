@@ -1,0 +1,5 @@
+
+SELECT ano, id_municipio, SUM(populacao) AS populacao
+FROM `basedosdados.br_ms_populacao.municipio`
+WHERE ano BETWEEN 2008 AND 2022 AND SUBSTR(id_municipio,1,2) IN ('31','32')
+GROUP BY 1,2

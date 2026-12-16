@@ -1,0 +1,5 @@
+
+select ano, id_municipio, rede, etapa_ensino, count(*) as n_turmas, sum(quantidade_matriculas) as n_matriculas
+from `basedosdados.br_inep_censo_escolar.turma`
+where ano between 2015 and 2024
+group by ano, id_municipio, rede, etapa_ensino

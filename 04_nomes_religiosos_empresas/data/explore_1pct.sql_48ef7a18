@@ -1,0 +1,16 @@
+
+WITH a AS (
+  SELECT cnpj_basico, nome_fantasia, data_inicio_atividade, cnae_fiscal_principal, id_municipio, sigla_uf
+  FROM `basedosdados.br_me_cnpj.estabelecimentos`
+  WHERE data = DATE '2021-11-23' AND identificador_matriz_filial = '1' AND situacao_cadastral = '2'
+    AND data_inicio_atividade BETWEEN DATE '2005-01-01' AND DATE '2021-06-30' AND MOD(ABS(FARM_FINGERPRINT(cnpj_basico)),100)=0
+), e AS (
+  SELECT cnpj_basico, razao_social, porte, capital_social, natureza_juridica
+  FROM `basedosdados.br_me_cnpj.empresas` WHERE data = DATE '2021-11-23' AND MOD(ABS(FARM_FINGERPRINT(cnpj_basico)),100)=0
+), b AS (
+  SELECT cnpj_basico, situacao_cadastral AS sit_fim, data_situacao_cadastral AS dt_fim
+  FROM `basedosdados.br_me_cnpj.estabelecimentos`
+  WHERE data = DATE '2026-01-11' AND identificador_matriz_filial = '1' AND MOD(ABS(FARM_FINGERPRINT(cnpj_basico)),100)=0
+)
+SELECT a.*, e.razao_social, e.porte, e.capital_social, e.natureza_juridica, b.sit_fim, b.dt_fim
+FROM a LEFT JOIN e USING (cnpj_basico) LEFT JOIN b USING (cnpj_basico)

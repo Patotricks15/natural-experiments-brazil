@@ -1,0 +1,2 @@
+
+SELECT ano, id_municipio, populacao FROM `basedosdados.br_ibge_populacao.municipio` WHERE ano BETWEEN 2015 AND 2020

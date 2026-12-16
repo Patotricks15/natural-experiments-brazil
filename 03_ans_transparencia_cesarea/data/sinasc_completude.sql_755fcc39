@@ -1,0 +1,6 @@
+
+SELECT ano, COUNT(*) AS n, COUNTIF(codigo_estabelecimento IS NOT NULL) AS n_cnes, COUNTIF(tipo_parto IN ('1','2')) AS n_tp,
+  COUNTIF(tipo_robson IS NOT NULL) AS n_robson, COUNTIF(semana_gestacao IS NOT NULL) AS n_semana,
+  COUNTIF(gestacao_agr IN ('1','2','3','4','5','6')) AS n_gagr, COUNTIF(hora_nascimento IS NOT NULL) AS n_hora,
+  COUNTIF(apgar5 IS NOT NULL) AS n_apgar, COUNTIF(escolaridade_mae IN ('1','2','3','4','5')) AS n_esc
+FROM `basedosdados.br_ms_sinasc.microdados` WHERE ano BETWEEN 2010 AND 2019 GROUP BY ano ORDER BY ano

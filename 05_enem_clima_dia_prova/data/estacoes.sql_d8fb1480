@@ -1,0 +1,1 @@
+SELECT id_municipio, id_estacao, estacao, ST_Y(geolocalizacao) AS lat, ST_X(geolocalizacao) AS lon, altitude FROM `basedosdados.br_inmet_bdmep.estacao`
