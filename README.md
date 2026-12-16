@@ -8,63 +8,63 @@ Repositório de projetos empíricos sobre políticas públicas e eventos no Bras
 
 - **Objetivo:** avaliar se o fim do horário de verão em 2019, ao deixar o entardecer mais escuro, alterou homicídios e mortes no trânsito no início da noite.
 - **Metodologia:** tripla diferença com contagens por município, semana e faixa horária; compara regiões afetadas e não afetadas, com foco em municípios próximos a divisas estaduais.
-- **Resultado:** ainda não há estimativa final registrada no repositório.
+- **Resultado:** o perfil horário salvo é descritivo e não permite atribuir mudanças ao fim do horário de verão; não há estimativa causal final exportada.
 - **Material:** [notebook](01_horario_verao_violencia/notebook.ipynb), dados e figuras na pasta do projeto.
 
 ### 02. Limite noturno do Pix e crimes de extorsão
 
 - **Objetivo:** investigar se o limite noturno de transferências via Pix alterou o horário ou a frequência de crimes de extorsão e roubos relacionados.
 - **Metodologia:** tripla diferença por tipo de crime, faixa horária e período, usando registros da SSP-SP e adoção municipal do Pix.
-- **Resultado:** ainda não há estimativa final registrada no repositório.
+- **Resultado:** a pasta contém preparação de dados, mas ainda não traz análise dos crimes após a regra nem estimativa de efeito.
 - **Material:** [script de preparação dos dados](02_limite_noturno_pix_crimes/prep_ssp.py) e arquivos na pasta do projeto.
 
 ### 03. Transparência de cesáreas
 
 - **Objetivo:** avaliar se a RN 368/2015 da ANS reduziu cesáreas, especialmente em partos de baixo risco, ou alterou quando elas ocorrem.
 - **Metodologia:** estudo de evento e diferenças em diferenças entre estabelecimentos privados e do SUS, com análises por grupos de Robson.
-- **Resultado:** ainda não há estimativa final registrada no repositório.
+- **Resultado:** a taxa de cesáreas já vinha mudando antes da RN 368; o teste conjunto de pré-tendências rejeita tendências paralelas (p < 0,001). A queda posterior do hiato privado–SUS, portanto, não pode ser atribuída causalmente à norma com este desenho.
 - **Material:** [notebook](03_ans_transparencia_cesarea/notebook.ipynb), dados e figuras na pasta do projeto.
 
 ### 04. Nomes religiosos e sobrevivência de empresas
 
 - **Objetivo:** examinar se empresas com nomes religiosos apresentam maior sobrevivência, sobretudo em setores em que confiança e reputação são importantes.
 - **Metodologia:** estudo observacional com classificação lexical auditada manualmente e análise de sobrevivência, controlando por setor, município e coorte de abertura.
-- **Resultado:** ainda não há estimativa final de sobrevivência registrada no repositório.
+- **Resultado:** a auditoria manual classificou 142 de 450 nomes como referências religiosas explícitas e 89 como nomes de santos; o efeito sobre sobrevivência ainda não foi estimado.
 - **Material:** scripts de [extração](04_nomes_religiosos_empresas/extracao.py) e [classificação lexical](04_nomes_religiosos_empresas/lexico.py), além de dados na pasta do projeto.
 
 ### 05. Chuva, calor e desempenho no ENEM
 
 - **Objetivo:** medir se chuva e calor nos dias de prova afetam o comparecimento e as notas, e se os efeitos variam entre grupos de estudantes.
 - **Metodologia:** relaciona resultados do ENEM ao clima observado por estações do INMET próximas ao município da prova, com efeitos fixos de município e edição.
-- **Resultado:** ainda não há estimativas finais de presença ou nota registradas no repositório.
+- **Resultado:** as estimativas de presença associadas à chuva são pequenas e imprecisas; os intervalos incluem zero e os coeficientes observados não se destacam claramente nos placebos por permutação. As diferenças regionais são heterogêneas e também imprecisas.
 - **Material:** [notebook](05_enem_clima_dia_prova/notebook.ipynb), [script de geração](05_enem_clima_dia_prova/build_notebook.py), dados e figuras.
 
 ### 06. Piso do magistério e emprego docente
 
 - **Objetivo:** avaliar como o reajuste do piso do magistério em 2022 afetou salários, contratações e vínculos de professores municipais.
 - **Metodologia:** estudo de evento com dose-resposta, usando a distância entre salários locais e o piso como medida de exposição; combina RAIS, SICONFI e dados educacionais.
-- **Resultado:** ainda não há estimativa final registrada no repositório.
+- **Resultado:** o notebook contém o código de estimação e os dados de entrada, mas não tem tabelas ou saídas numéricas salvas; não há efeito estimado que possa ser reportado aqui.
 - **Material:** [notebook](06_piso_magisterio_emprego_docente/notebook.ipynb), [script de extração](06_piso_magisterio_emprego_docente/extract.py) e dados.
 
 ### 07. Mariana e Brumadinho: efeitos a jusante
 
 - **Objetivo:** estimar efeitos econômicos e de saúde dos rompimentos de barragens nos municípios atingidos ao longo das bacias hidrográficas.
 - **Metodologia:** controle sintético e diferenças em diferenças com dose baseada na distância à barragem, usando dados municipais de emprego, finanças e saúde.
-- **Resultado:** ainda não há estimativas finais de impacto registradas no repositório.
+- **Resultado:** as figuras de Mariana sugerem quedas posteriores no emprego de agricultura e pesca/aquicultura em relação ao controle sintético; o emprego total e o comércio são menos conclusivos, e as bandas de placebo se alargam após o evento. O resultado é sugestivo, não uma conclusão robusta para todos os desfechos.
 - **Material:** [notebook](07_barragens_mariana_brumadinho/notebook.ipynb), [consultas](07_barragens_mariana_brumadinho/queries.py), dados e figuras.
 
 ### 08. Greve dos caminhoneiros de 2018 e saúde
 
 - **Objetivo:** investigar se o desabastecimento durante a greve afetou internações, cirurgias eletivas e mortalidade.
 - **Metodologia:** estudo de evento semanal com intensidade variável por estado, medida por indicadores de abastecimento da ANP, combinado a dados do SIH e SIM.
-- **Resultado:** os dados foram extraídos, mas o repositório ainda não registra uma estimativa final dos efeitos sobre saúde.
+- **Resultado:** o estudo de evento nacional mostra uma queda acentuada nas internações eletivas na semana seguinte ao início da greve (cerca de -0,26 log-ponto, aproximadamente 23%); há também um aumento temporário na letalidade hospitalar. As estimativas por intensidade do choque são imprecisas, então a evidência causal é limitada.
 - **Material:** [notebook](08_greve_caminhoneiros_saude/notebook.ipynb), [código-fonte](08_greve_caminhoneiros_saude/nb_src.py), dados e figuras.
 
 ### 09. Antecipação do 13º do INSS
 
 - **Objetivo:** investigar se a antecipação do 13º dos beneficiários do INSS altera depósitos, poupança e crédito nos municípios mais expostos.
 - **Metodologia:** tripla diferença que compara municípios por exposição à renda previdenciária, períodos com antecipação e meses de pagamento, usando dados do ESTBAN.
-- **Resultado:** ainda não há estimativa final registrada no repositório.
+- **Resultado:** há dados agregados de crédito e benefícios, mas não há análise de impacto ou estimativa causal registrada.
 - **Material:** [script de agregação](09_antecipacao_13_inss/agrega_inss.py) e arquivos na pasta do projeto.
 
 Os materiais variam por projeto. Consulte cada pasta para os dados em `data/`, as figuras em `images/` e os notebooks ou scripts disponíveis. As descrições de resultado refletem o estado atual dos arquivos versionados; hipóteses e desenhos de pesquisa não são apresentados como achados empíricos.
