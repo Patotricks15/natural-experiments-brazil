@@ -1,0 +1,11 @@
+
+SELECT
+  ano,
+  sigla_uf,
+  id_municipio,
+  SUM(valor) AS fpm_mensal_bruto
+FROM `basedosdados.br_me_siconfi.municipio_receitas_orcamentarias`
+WHERE ano BETWEEN 2012 AND 2018
+  AND id_conta_bd = '1.1.7.1.1.51.01.00'
+  AND estagio_bd = 'Receitas Brutas Realizadas'
+GROUP BY ano, sigla_uf, id_municipio

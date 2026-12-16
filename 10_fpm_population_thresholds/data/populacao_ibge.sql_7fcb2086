@@ -1,0 +1,5 @@
+
+SELECT p.ano, p.sigla_uf, p.id_municipio, p.populacao, m.capital_uf
+FROM `basedosdados.br_ibge_populacao.municipio` AS p
+LEFT JOIN `basedosdados.br_bd_diretorios_brasil.municipio` AS m USING (id_municipio)
+WHERE p.ano BETWEEN 2011 AND 2018

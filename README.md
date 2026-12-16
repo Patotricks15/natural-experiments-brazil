@@ -68,6 +68,13 @@ Repositório de projetos empíricos sobre políticas públicas e eventos no Bras
 - **Resultado:** há dados agregados de crédito e benefícios, mas não há análise de impacto ou estimativa causal registrada.
 - **Material:** [script de agregação](09_antecipacao_13_inss/agrega_inss.py) e arquivos na pasta do projeto.
 
+### 10. Cortes populacionais do FPM e gasto municipal
+
+- **Objetivo:** estimar se os aumentos discretos nos coeficientes do FPM elevam transferências e despesas municipais.
+- **Metodologia:** RD local empilhado em 16 cortes legais do FPM interior; repasses são o primeiro estágio e despesas, a forma reduzida. Usa população defasada, efeitos corte-ano, kernel triangular e inferência agrupada por município. Não estima 2SLS por real transferido.
+- **Resultado:** o FPM per capita sobe cerca de 23%; a despesa total liquidada per capita tem estimativa de +4,3% (IC 95% +1,0% a +7,6%; p=0,009). Saúde e educação não têm efeitos detectáveis. A interpretação causal é cautelosa: o teste binned de densidade rejeita continuidade em 8 de 9 configurações e o efeito total enfraquece em alguns testes.
+- **Material:** [notebook](10_fpm_population_thresholds/notebook.ipynb), [README do estudo](10_fpm_population_thresholds/README.md), [extração](10_fpm_population_thresholds/extract.py) e [análise/robustez](10_fpm_population_thresholds/analysis.py).
+
 Os materiais variam por projeto. Consulte cada pasta para os dados em `data/`, as figuras em `images/` e os notebooks ou scripts disponíveis. As descrições de resultado refletem o estado atual dos arquivos versionados; hipóteses e desenhos de pesquisa não são apresentados como achados empíricos.
 
 ## Ambiente

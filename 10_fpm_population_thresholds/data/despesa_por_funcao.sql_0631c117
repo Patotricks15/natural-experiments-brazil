@@ -1,0 +1,13 @@
+
+SELECT
+  ano,
+  sigla_uf,
+  id_municipio,
+  SAFE_CAST(portaria AS INT64) AS funcao,
+  conta_bd AS nome_funcao,
+  SUM(valor) AS despesa_liquidada
+FROM `basedosdados.br_me_siconfi.municipio_despesas_funcao`
+WHERE ano BETWEEN 2012 AND 2018
+  AND estagio_bd = 'Despesas Liquidadas'
+  AND SAFE_CAST(portaria AS INT64) BETWEEN 1 AND 28
+GROUP BY ano, sigla_uf, id_municipio, funcao, nome_funcao
